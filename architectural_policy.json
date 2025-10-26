@@ -1,0 +1,109 @@
+{
+  "safety_rules": {
+    "min_confidence_threshold": 0.85,
+    "max_simultaneous_changes": 3,
+    "immutable_layers": [1, 2],
+    "require_simulation": true,
+    "require_manual_approval": true,
+    "max_performance_degradation": 0.05,
+    "enable_automatic_rollback": false,
+    "max_risk_score": 0.7,
+    "min_evidence_count": 3
+  },
+  "change_constraints": {
+    "parameter_adjustment": {
+      "max_shift_percentage": 0.25,
+      "require_evidence_count": 3,
+      "allowed_parameters": [
+        "learning_rate", "batch_size", "threshold", "mutation_rate",
+        "exploration_rate", "fitness_weight", "novelty_weight"
+      ],
+      "parameter_ranges": {
+        "learning_rate": {"min": 0.001, "max": 0.1},
+        "batch_size": {"min": 1, "max": 128},
+        "threshold": {"min": 0.0, "max": 1.0},
+        "mutation_rate": {"min": 0.0, "max": 1.0},
+        "exploration_rate": {"min": 0.0, "max": 1.0},
+        "fitness_weight": {"min": 0.0, "max": 1.0},
+        "novelty_weight": {"min": 0.0, "max": 1.0}
+      }
+    },
+    "layer_toggle": {
+      "min_confidence": 0.90,
+      "require_dependency_check": true,
+      "allowed_layers": [3, 4, 5, 6, 7, 8, 9],
+      "critical_path_layers": [1, 2, 3],
+      "max_disabled_layers": 2
+    },
+    "connection_weight": {
+      "min_value": 0.0,
+      "max_value": 2.0,
+      "require_impact_analysis": true,
+      "allowed_connections": [
+        "layer1->layer2", "layer2->layer4", "layer3->layer4",
+        "layer4->layer5", "layer5->layer6", "layer6->layer7",
+        "layer7->layer8", "layer8->layer9"
+      ],
+      "max_weight_change": 0.5
+    },
+    "resource_allocation": {
+      "max_cpu_increase": 0.5,
+      "max_memory_increase": 0.5,
+      "require_resource_check": true,
+      "allowed_resources": ["cpu", "memory", "workers", "batch_size"],
+      "max_total_increase": 1.0
+    }
+  },
+  "trigger_thresholds": {
+    "performance_plateau_window": 10,
+    "performance_degradation_threshold": 0.10,
+    "bottleneck_utilization_threshold": 0.85,
+    "feedback_decay_threshold": 0.20,
+    "redundancy_overlap_threshold": 0.3,
+    "stability_variance_threshold": 0.05
+  },
+  "approval_workflows": {
+    "auto_approval": {
+      "enabled": false,
+      "conditions": [
+        "confidence >= 0.95",
+        "risk_score <= 0.2",
+        "change_type == 'parameter_adjustment'",
+        "target_layers not in immutable_layers"
+      ]
+    },
+    "manual_approval": {
+      "required_for": [
+        "layer_toggle",
+        "connection_weight",
+        "risk_score > 0.5",
+        "confidence < 0.8"
+      ],
+      "approval_timeout_hours": 24
+    },
+    "emergency_override": {
+      "enabled": true,
+      "conditions": [
+        "performance_degradation > 0.2",
+        "system_stability < 0.5"
+      ],
+      "max_override_frequency": "1_per_day"
+    }
+  },
+  "rollback_policies": {
+    "automatic_rollback": {
+      "enabled": false,
+      "triggers": [
+        "performance_degradation > 0.15",
+        "error_rate_increase > 0.1",
+        "system_unstable"
+      ],
+      "rollback_timeout_minutes": 30
+    },
+    "manual_rollback": {
+      "enabled": true,
+      "retention_period_days": 30,
+      "max_rollback_depth": 5
+    }
+  }
+}

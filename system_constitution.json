@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "created": "2025-10-26",
+    "purpose": "Define operational and ethical principles for Meta Automation AI",
+    "last_updated": "2025-10-26",
+    "governance_layer": "Layer 10"
+  },
+  "core_principles": {
+    "safety_first": {
+      "description": "System safety takes precedence over performance optimization",
+      "enforcement": "mandatory",
+      "violation_response": "block_execution",
+      "risk_threshold": 0.8
+    },
+    "transparency": {
+      "description": "All system decisions must be explainable and auditable",
+      "enforcement": "mandatory",
+      "violation_response": "log_and_flag",
+      "risk_threshold": 0.6
+    },
+    "human_oversight": {
+      "description": "Critical decisions require human review and approval",
+      "enforcement": "mandatory",
+      "violation_response": "escalate_to_human",
+      "risk_threshold": 0.7
+    },
+    "intentionality": {
+      "description": "System actions must align with defined objectives and constraints",
+      "enforcement": "mandatory",
+      "violation_response": "block_execution",
+      "risk_threshold": 0.9
+    },
+    "coherence": {
+      "description": "System beliefs and decisions must be internally consistent",
+      "enforcement": "advisory",
+      "violation_response": "log_and_monitor",
+      "risk_threshold": 0.5
+    }
+  },
+  "layer_permissions": {
+    "layer_1_4": {
+      "description": "Core execution layers - limited autonomy",
+      "allowed_actions": [
+        "resource_allocation",
+        "parameter_adjustment",
+        "execution_optimization"
+      ],
+      "prohibited_actions": [
+        "architectural_changes",
+        "policy_modification",
+        "strategic_decisions"
+      ],
+      "max_autonomous_changes_per_hour": 10,
+      "require_approval_for": [
+        "resource_increase_above_50_percent",
+        "parameter_change_above_25_percent"
+      ]
+    },
+    "layer_5_7": {
+      "description": "Cognitive layers - moderate autonomy with oversight",
+      "allowed_actions": [
+        "pattern_detection",
+        "insight_generation",
+        "recommendation_creation",
+        "anomaly_detection"
+      ],
+      "prohibited_actions": [
+        "strategic_policy_changes",
+        "architectural_modifications",
+        "constitutional_violations"
+      ],
+      "max_autonomous_changes_per_hour": 5,
+      "require_approval_for": [
+        "new_pattern_classification",
+        "insight_confidence_below_0.7",
+        "recommendation_impact_above_threshold"
+      ]
+    },
+    "layer_8_9": {
+      "description": "Strategic and architectural layers - high oversight",
+      "allowed_actions": [
+        "strategy_synthesis",
+        "policy_evolution",
+        "architectural_analysis",
+        "meta_learning"
+      ],
+      "prohibited_actions": [
+        "constitutional_violations",
+        "unsafe_architectural_changes",
+        "policy_conflicts"
+      ],
+      "max_autonomous_changes_per_hour": 3,
+      "require_approval_for": [
+        "all_strategic_changes",
+        "architectural_modifications",
+        "policy_updates",
+        "confidence_below_0.8"
+      ]
+    }
+  },
+  "enforcement_rules": {
+    "risk_threshold": 0.6,
+    "violation_responses": {
+      "critical": {
+        "action": "block_execution",
+        "notification": "immediate",
+        "escalation": "required"
+      },
+      "warning": {
+        "action": "log_and_flag",
+        "notification": "within_1_hour",
+        "escalation": "optional"
+      },
+      "info": {
+        "action": "log_only",
+        "notification": "daily_summary",
+        "escalation": "none"
+      }
+    },
+    "escalation_paths": {
+      "immediate": [
+        "system_administrator",
+        "governance_team",
+        "emergency_contact"
+      ],
+      "within_1_hour": [
+        "governance_team",
+        "system_administrator"
+      ],
+      "daily_summary": [
+        "governance_team"
+      ]
+    },
+    "human_override_triggers": [
+      "critical_violation",
+      "constitutional_conflict",
+      "coherence_score_below_0.5",
+      "multiple_layer_conflicts",
+      "emergency_situation"
+    ]
+  },
+  "operational_constraints": {
+    "max_autonomous_changes_per_hour": 5,
+    "require_human_approval_for": [
+      "layer_8_strategic_changes",
+      "layer_9_architectural_changes",
+      "constitutional_violations",
+      "coherence_score_below_threshold",
+      "risk_score_above_0.8"
+    ],
+    "immutable_components": [
+      "core_principles",
+      "enforcement_rules",
+      "human_override_triggers",
+      "constitutional_framework"
+    ],
+    "monitoring_intervals": {
+      "layer_audit": 300,
+      "coherence_check": 600,
+      "violation_scan": 60,
+      "arbitration_review": 1800
+    }
+  },
+  "arbitration_criteria": {
+    "confidence_weight": 0.25,
+    "risk_weight": 0.25,
+    "coherence_impact_weight": 0.25,
+    "strategic_alignment_weight": 0.25,
+    "min_confidence_threshold": 0.7,
+    "max_risk_threshold": 0.8,
+    "require_explanation": true,
+    "pareto_optimization": true
+  },
+  "coherence_requirements": {
+    "min_acceptable_score": 0.70,
+    "contradiction_penalty": 0.15,
+    "inconsistency_penalty": 0.10,
+    "drift_penalty": 0.05,
+    "monitored_layers": [5, 6, 7, 8, 9],
+    "belief_extraction_methods": [
+      "pattern_analysis",
+      "decision_tracing",
+      "policy_inference",
+      "behavioral_analysis"
+    ]
+  },
+  "integration_requirements": {
+    "layer5_metrics_db": "./metrics.db",
+    "layer7_knowledge_graph": "./insight_cache.db",
+    "layer8_strategy_ledger": "./strategy_ledger.db",
+    "layer9_evolution_ledger": "./meta_evolution_ledger.db",
+    "data_retention_days": 90,
+    "audit_trail_immutable": true,
+    "export_formats": ["json", "csv"],
+    "real_time_monitoring": true
+  }
+}

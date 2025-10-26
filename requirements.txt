@@ -1,0 +1,9 @@
+# Layer 1 Core Engine Dependencies
+# Using only Python standard library modules for maximum compatibility
+# No external dependencies required for this layer
+
+# Layer 7 Emergent Insight Engine Dependencies
+numpy>=1.21.0
+scipy>=1.7.0
+scikit-learn>=1.0.0
+networkx>=2.6.0

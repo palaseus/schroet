@@ -1,0 +1,180 @@
+{
+  "system_name": "Meta Automation AI",
+  "version": "1.0.0",
+  "description": "Unified configuration for all 11 layers of the Meta Automation AI system",
+  
+  "global_settings": {
+    "log_level": "INFO",
+    "data_retention_days": 30,
+    "backup_enabled": true,
+    "monitoring_enabled": true
+  },
+  
+  "layer_configs": {
+    "layer8": {
+      "strategy_update_mode": "manual",
+      "simulation_mode": "heuristic",
+      "confidence_threshold": 0.75,
+      "max_strategic_shift": 0.2,
+      "ledger_path": "./strategy_ledger.db",
+      "meta_policy_path": "./meta_policy.json",
+      "layer7_integration": {
+        "insights_source": "./insights/insights_export_*.json",
+        "recommendations_source": "./insights/recommendations.json",
+        "knowledge_graph_path": "./insight_cache.db"
+      },
+      "simulation_config": {
+        "historical_data_window": 5,
+        "monte_carlo_iterations": 1000,
+        "confidence_level": 0.95,
+        "pattern_threshold": 0.7,
+        "trend_weight": 0.3,
+        "correlation_weight": 0.7,
+        "sampling_method": "bootstrap",
+        "outcome_metrics": ["accuracy", "diversity", "stability", "novelty"]
+      },
+      "safety_config": {
+        "require_manual_approval": true,
+        "max_performance_degradation": 0.1,
+        "enable_automatic_rollback": false,
+        "validation_required": true
+      }
+    },
+    
+    "layer9": {
+      "evolution_mode": "observer",
+      "simulation_mode": "heuristic",
+      "confidence_threshold": 0.85,
+      "max_structural_shift": 0.25,
+      "immutable_layers": [1, 2],
+      "ledger_path": "./meta_evolution_ledger.db",
+      "policy_path": "./architectural_policy.json",
+      "layer8_integration": {
+        "strategy_ledger_path": "./strategy_ledger.db",
+        "meta_policy_path": "./meta_policy.json"
+      },
+      "monitoring_config": {
+        "performance_window": 10,
+        "metrics_sources": {
+          "layer5_db": "./metrics.db",
+          "layer7_kg": "./insight_cache.db",
+          "layer8_ledger": "./strategy_ledger.db"
+        },
+        "trigger_evaluation_interval": 300
+      },
+      "simulation_config": {
+        "sandbox_mode": "configuration_clone",
+        "monte_carlo_iterations": 500,
+        "confidence_level": 0.95,
+        "historical_baseline_window": 20
+      },
+      "safety": {
+        "require_simulation": true,
+        "require_manual_approval": true,
+        "max_performance_degradation": 0.05,
+        "enable_automatic_rollback": false
+      }
+    },
+    
+    "layer10": {
+      "governance_mode": "observer_advisory",
+      "constitution_path": "./system_constitution.json",
+      "ledger_path": "./governance_ledger.db",
+      "monitoring_config": {
+        "audit_interval_seconds": 300,
+        "coherence_check_interval_seconds": 600,
+        "monitored_layers": [5, 6, 7, 8, 9],
+        "enable_real_time_auditing": true
+      },
+      "arbitration_config": {
+        "mcda_weights": {
+          "confidence": 0.25,
+          "risk": 0.25,
+          "coherence_impact": 0.25,
+          "strategic_alignment": 0.25
+        },
+        "pareto_optimization": true,
+        "require_explanation": true
+      },
+      "coherence_config": {
+        "contradiction_penalty": 0.15,
+        "inconsistency_penalty": 0.10,
+        "drift_penalty": 0.05,
+        "min_acceptable_score": 0.70
+      },
+      "enforcement_config": {
+        "conditional_enforcement": true,
+        "risk_threshold": 0.6,
+        "auto_block_critical_violations": true,
+        "human_notification_triggers": [
+          "critical_violation",
+          "coherence_score_below_threshold",
+          "multiple_conflicts_detected"
+        ]
+      }
+    },
+    
+    "layer11": {
+      "autonomy_mode": "advisory_conditional",
+      "confidence_threshold_auto_apply": 0.85,
+      "risk_threshold_max": 0.4,
+      "monitored_layers": [5, 6, 7, 8, 9, 10],
+      "monitoring_config": {
+        "performance_window": 20,
+        "anomaly_detection_threshold": 2.5,
+        "plateau_detection_window": 10,
+        "metrics_collection_interval": 300
+      },
+      "stress_test_config": {
+        "high_volume_multiplier": 50,
+        "conflict_injection_count": 5,
+        "violation_test_severity": ["warning", "critical"],
+        "cascade_failure_layers": [6, 7, 8],
+        "enable_rollback_snapshots": true
+      },
+      "sandbox_config": {
+        "use_layer9_simulator": true,
+        "create_dedicated_sandboxes": true,
+        "comparison_validation": true,
+        "sandbox_timeout_minutes": 30
+      },
+      "improvement_config": {
+        "max_proposals_per_cycle": 10,
+        "proposal_types": ["parameter_tuning", "strategy_refinement", "architectural_optimization", "governance_adjustment"],
+        "multi_criteria_weights": {
+          "performance": 0.3,
+          "safety": 0.3,
+          "coherence": 0.2,
+          "feasibility": 0.2
+        },
+        "pareto_optimization": true
+      },
+      "reporting_config": {
+        "export_formats": ["json", "cli"],
+        "comprehensive_reports": true,
+        "trend_analysis": true,
+        "audit_trail": true
+      },
+      "integration_paths": {
+        "layer6_runner": "./layer6_runner.py",
+        "layer7_interface": "./insight/insight_engine.py",
+        "layer8_interface": "./strategy/strategy_interface.py",
+        "layer9_interface": "./meta_arch/layer9_interface.py",
+        "layer10_interface": "./governance/layer10_interface.py"
+      }
+    }
+  },
+  
+  "policy_files": {
+    "meta_policy": "./meta_policy.json",
+    "architectural_policy": "./architectural_policy.json",
+    "system_constitution": "./system_constitution.json"
+  },
+  
+  "database_files": {
+    "strategy_ledger": "./strategy_ledger.db",
+    "meta_evolution_ledger": "./meta_evolution_ledger.db",
+    "governance_ledger": "./governance_ledger.db",
+    "improvement_ledger": "./improvement_ledger.db"
+  }
+}
